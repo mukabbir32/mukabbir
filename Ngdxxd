@@ -1,0 +1,24 @@
+<video id="v" controls muted playsinline width="100%"></video>
+<button id="b">অটো: বন্ধ</button>
+
+<script>
+  const videos = ["video1.mp4", "video2.mp4", "video3.mp4"];
+  let i = 0, auto = false;
+  const v = document.getElementById("v");
+  const b = document.getElementById("b");
+
+  v.src = videos[i];
+
+  b.onclick = () => {
+    auto = !auto;
+    b.textContent = auto ? "অটো: চালু" : "অটো: বন্ধ";
+    if (auto) v.play();
+  };
+
+  v.onended = () => {
+    if (!auto) return;
+    i = (i + 1) % videos.length;
+    v.src = videos[i];
+    v.play();
+  };
+</script>
